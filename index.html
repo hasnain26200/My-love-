@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rose Day Surprise 🌹</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }.page {
+  display: none;
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+}
+
+.page.active {
+  display: block;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.flowers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 300px;
+  margin: auto;
+}
+
+.flower {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 20px;
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.flower:hover {
+  transform: scale(1.05);
+}
+
+.flower span {
+  font-size: 2.2rem;
+  display: block;
+}
+
+.line {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.5);
+}
+
+.final-text {
+  font-size: 2.3rem;
+  font-weight: bold;
+  animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+  </style>
+</head>
+<body>  <!-- Page 1 -->  <div class="page active" id="page1">
+    <h1>Pick each flower 🌹</h1>
+    <div class="flowers">
+      <div class="flower" onclick="openFlower(this)">
+        <span>🌹</span>
+        <div class="line">You are the rose that makes my life beautiful.</div>
+      </div>
+      <div class="flower" onclick="openFlower(this)">
+        <span>🌷</span>
+        <div class="line">Every petal reminds me how softly I fell for you.</div>
+      </div>
+      <div class="flower" onclick="openFlower(this)">
+        <span>🌼</span>
+        <div class="line">Your smile blooms brighter than any flower.</div>
+      </div>
+      <div class="flower" onclick="openFlower(this)">
+        <span>🌺</span>
+        <div class="line">In a garden of souls, my heart chose you.</div>
+      </div>
+      <div class="flower" onclick="openFlower(this)">
+        <span>💐</span>
+        <div class="line">All my love tied together, just for you.</div>
+      </div>
+    </div>
+  </div>  <!-- Page 2 -->  <div class="page" id="page2">
+    <div class="final-text">Happy Rose Day my Love 😽❤️‍🩹</div>
+  </div>  <script>
+    let opened = 0;
+
+    function openFlower(flower) {
+      if (flower.classList.contains('hidden')) return;
+      flower.classList.add('hidden');
+      opened++;
+
+      if (opened === 5) {
+        setTimeout(() => {
+          document.getElementById('page1').classList.remove('active');
+          document.getElementById('page2').classList.add('active');
+        }, 600);
+      }
+    }
+  </script></body>
+  </html>
